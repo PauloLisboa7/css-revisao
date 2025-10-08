@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tartarugas Ninjas page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header--blue">
+        <img src="img/Logo.png" alt="TMNT Logo">
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Personagens</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </header>
+
+    <main>
+        <section id="home">
+            <h1>Bem-vindo à Tartarugas Ninjas Page</h1>
+            <img src="img/Banner.png" alt="Banner TMNT" class="banner">
+        </section>
+
+        <section id="products">
+            <h2>Personagens</h2>
+            <div class="products">
+                <div class="product" onclick="showInfo('Leonardo')">
+                    <img src="img/Leonardo.png" alt="Leonardo">
+                    <p>Leonardo</p>
+                </div>
+                <div class="product" onclick="showInfo('Donatello')">
+                    <img src="img/Donatello.png" alt="Donatello">
+                    <p>Donatello</p>
+                </div>
+                <div class="product" onclick="showInfo('Michelangelo')">
+                    <img src="img/Michelangelo.png" alt="Michelangelo">
+                    <p>Michelangelo</p>
+                </div>
+                <div class="product" onclick="showInfo('Raphael')">
+                    <img src="img/Raphael.png" alt="Raphael">
+                    <p>Raphael</p>
+                </div>
+                <div class="product" onclick="showInfo('Mestre')">
+                    <img src="img/Mestre Splinter.png" alt="Mestre Splinter">
+                    <p>Mestre</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="modal-overlay" id="modal-overlay">
+            <section id="character-info">
+                <h3 id="char-name"></h3>
+                <img id="char-img" alt="Foto do Personagem" style="width: 200px; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+                <p id="char-desc"></p>
+                <button onclick="hideInfo()">Fechar</button>
+            </section>
+        </div>
+
+        <section id="about">
+            <h2>Sobre</h2>
+            <p>Os maiores guerreiros ninjas já conhecidos.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Contato</h2>
+            <p>Entre em contato conosco através do email: contato@ninjasturtlepage.com</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Tartarugas Ninjas Page. Paulo Lisboa.</p>
+    </footer>
+    <script>
+        function showInfo(name) {
+            const info = {
+                'Leonardo': {
+                    name: 'Leonardo',
+                    desc: 'Líder das Tartarugas Ninjas, usa uma bandana azul e empunha duas espadas katana. É disciplinado, honrado e sempre busca fazer o que é certo.',
+                    img: 'img/Leonardo.png'
+                },
+                'Donatello': {
+                    name: 'Donatello',
+                    desc: 'O inventor do grupo, usa bandana roxa e luta com um bastão bo. É inteligente, gosta de tecnologia e resolve problemas com criatividade.',
+                    img: 'img/Donatello.png'
+                },
+                'Michelangelo': {
+                    name: 'Michelangelo',
+                    desc: 'O mais divertido e relaxado, usa bandana laranja e nunchakus. Ama pizza, surf e faz piadas para aliviar o clima.',
+                    img: 'img/Michelangelo.png'
+                },
+                'Raphael': {
+                    name: 'Raphael',
+                    desc: 'O mais impulsivo e forte, usa bandana vermelha e sais. É corajoso, mas temperamental, sempre pronto para uma briga.',
+                    img: 'img/Raphael.png'
+                },
+                'Mestre': {
+                    name: 'Mestre Splinter',
+                    desc: 'Mestre Splinter é o sensei das Tartarugas Ninjas, um rato mutante sábio e experiente que ensina artes marciais e valores aos seus alunos.',
+                    img: 'img/Mestre Splinter.png'
+                }
+            };
+            document.getElementById('char-name').textContent = info[name].name;
+            document.getElementById('char-desc').textContent = info[name].desc;
+            document.getElementById('char-img').src = info[name].img;
+            document.getElementById('char-img').alt = 'Foto de ' + info[name].name;
+            document.getElementById('modal-overlay').classList.add('show');
+        }
+
+        function hideInfo() {
+            document.getElementById('modal-overlay').classList.remove('show');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('light-theme');
+            const button = document.getElementById('theme-toggle');
+            if (body.classList.contains('light-theme')) {
+                button.textContent = '☀️';
+            } else {
+                button.textContent = '🌙';
+            }
+        }
+    </script>
+</body>
+</html>
