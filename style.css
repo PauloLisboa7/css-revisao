@@ -255,6 +255,81 @@ section {
   margin-top: var(--spacing-unit);
 }
 
+.product .ver-mais {
+  background: var(--primary-color);
+  color: var(--text-color);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: calc(var(--border-radius) / 2);
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  transition: var(--transition);
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.product .ver-mais:hover {
+  background: #004d00;
+  transform: scale(1.05);
+}
+
+#adicionar-produto {
+  background: var(--accent-color);
+  color: #000;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: calc(var(--border-radius) / 2);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  transition: var(--transition);
+}
+
+#adicionar-produto:hover {
+  background: #ff8c00;
+  transform: translateY(-2px);
+}
+
+#saiba-mais {
+  background: var(--secondary-color);
+  color: #000;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: calc(var(--border-radius) / 2);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 1rem 0;
+  transition: var(--transition);
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#saiba-mais:hover {
+  background: #228b22;
+  transform: translateY(-2px);
+}
+
+/* New card animation */
+.new-card {
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Turtle-specific colors with modern borders */
 .product:nth-child(1) {
   border: 3px solid #0000ff;

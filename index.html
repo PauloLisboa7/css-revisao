@@ -24,31 +24,38 @@
     <main>
         <section id="home">
             <h1>Bem-vindo à Tartarugas Ninjas Page</h1>
+            <button id="saiba-mais">Saiba Mais</button>
             <img src="img/Banner.png" alt="Banner TMNT" class="banner">
         </section>
 
         <section id="products">
             <h2>Personagens</h2>
+            <button id="adicionar-produto">Adicionar Produto</button>
             <div class="products">
                 <div class="product" onclick="showInfo('Leonardo')">
                     <img src="img/Leonardo.png" alt="Leonardo">
                     <p>Leonardo</p>
+                    <button class="ver-mais" data-name="Leonardo">Ver Mais</button>
                 </div>
                 <div class="product" onclick="showInfo('Donatello')">
                     <img src="img/Donatello.png" alt="Donatello">
                     <p>Donatello</p>
+                    <button class="ver-mais" data-name="Donatello">Ver Mais</button>
                 </div>
                 <div class="product" onclick="showInfo('Michelangelo')">
                     <img src="img/Michelangelo.png" alt="Michelangelo">
                     <p>Michelangelo</p>
+                    <button class="ver-mais" data-name="Michelangelo">Ver Mais</button>
                 </div>
                 <div class="product" onclick="showInfo('Raphael')">
                     <img src="img/Raphael.png" alt="Raphael">
                     <p>Raphael</p>
+                    <button class="ver-mais" data-name="Raphael">Ver Mais</button>
                 </div>
                 <div class="product" onclick="showInfo('Mestre')">
                     <img src="img/Mestre Splinter.png" alt="Mestre Splinter">
                     <p>Mestre</p>
+                    <button class="ver-mais" data-name="Mestre">Ver Mais</button>
                 </div>
             </div>
         </section>
@@ -75,6 +82,7 @@
     <footer>
         <p>&copy; 2025 Tartarugas Ninjas Page. Paulo Lisboa.</p>
     </footer>
+    <script src="script.js"></script>
     <script>
         function showInfo(name) {
             const info = {
@@ -113,17 +121,6 @@
 
         function hideInfo() {
             document.getElementById('modal-overlay').classList.remove('show');
-        }
-
-        function toggleTheme() {
-            const body = document.body;
-            body.classList.toggle('light-theme');
-            const button = document.getElementById('theme-toggle');
-            if (body.classList.contains('light-theme')) {
-                button.textContent = '☀️';
-            } else {
-                button.textContent = '🌙';
-            }
         }
     </script>
 </body>
